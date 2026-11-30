@@ -82,7 +82,7 @@ export const TextHoverEffect = ({
                 textAnchor={anchor}
                 dominantBaseline="middle"
                 strokeWidth="0.3"
-                className="fill-transparent stroke-white/20 font-[helvetica] text-5xl md:text-6xl font-bold opacity-20"
+                className="fill-white/15 stroke-white/20 font-[helvetica] text-5xl md:text-6xl font-bold"
             >
                 {text}
             </text>
@@ -92,8 +92,8 @@ export const TextHoverEffect = ({
                 y="50%"
                 textAnchor={anchor}
                 dominantBaseline="middle"
-                strokeWidth="0.3"
-                className="fill-transparent stroke-white/20 font-[helvetica] text-5xl md:text-6xl font-bold"
+                strokeWidth="0.6"
+                className="fill-transparent stroke-white/80 font-[helvetica] text-5xl md:text-6xl font-bold"
                 initial={{ strokeDashoffset: 1000, strokeDasharray: 1000 }}
                 animate={{ strokeDashoffset: 0, strokeDasharray: 1000 }}
                 transition={{ duration: 4, ease: "easeInOut" }}
@@ -107,7 +107,7 @@ export const TextHoverEffect = ({
                 textAnchor={anchor}
                 dominantBaseline="middle"
                 stroke="url(#textGradient)"
-                strokeWidth="0.3"
+                strokeWidth="1.4"
                 mask="url(#textMask)"
                 className="fill-transparent font-[helvetica] text-5xl md:text-6xl font-bold"
             >

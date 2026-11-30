@@ -6,7 +6,7 @@ export const site = {
     name: "Hugo Ferreira",
     url: "https://hugo-ferreira.fr",
 
-    /** Vidéo de présentation (ex. "/videos/presentation.mp4"). Un encadré « Vidéo à venir » s'affiche tant que c'est null. */
+    /** Vidéo de présentation, affichée dans l'accueil. Un encadré « Vidéo à venir » s'affiche tant que src est null. */
     video: {
         src: "/videos/presentation.mp4" as string | null,
         poster: "/videos/presentation-miniature.webp" as string | null,
