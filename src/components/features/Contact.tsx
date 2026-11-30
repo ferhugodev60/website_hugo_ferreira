@@ -33,7 +33,7 @@ export default function Contact() {
 
     return (
         <section className="w-full max-w-6xl mx-auto px-6 py-32 relative">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-studio-neon/5 blur-[120px] pointer-events-none" />
+            <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_55%,rgba(57,255,20,0.06),transparent_70%)] pointer-events-none" />
 
             <SectionHeader label="Contact" title="Réservez votre appel gratuit de 20 minutes" />
 

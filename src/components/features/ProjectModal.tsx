@@ -86,12 +86,12 @@ export default function ProjectModal() {
                                 {/* Fond animé façon marbrure, dans la teinte de la marque */}
                                 <div className="absolute inset-0 pointer-events-none">
                                     <motion.div
-                                        className="absolute -top-24 -left-16 h-72 w-72 rounded-full bg-studio-neon/15 blur-[90px]"
+                                        className="absolute -top-40 -left-32 h-[28rem] w-[28rem] bg-[radial-gradient(circle,rgba(57,255,20,0.16)_0%,transparent_65%)]"
                                         animate={prefersReducedMotion ? undefined : { x: [0, 40, -20, 0], y: [0, 30, -15, 0] }}
                                         transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
                                     />
                                     <motion.div
-                                        className="absolute -bottom-24 -right-16 h-72 w-72 rounded-full bg-emerald-400/10 blur-[100px]"
+                                        className="absolute -bottom-40 -right-32 h-[28rem] w-[28rem] bg-[radial-gradient(circle,rgba(52,211,153,0.12)_0%,transparent_65%)]"
                                         animate={prefersReducedMotion ? undefined : { x: [0, -30, 20, 0], y: [0, -25, 15, 0] }}
                                         transition={{ duration: 24, repeat: Infinity, ease: "easeInOut" }}
                                     />
