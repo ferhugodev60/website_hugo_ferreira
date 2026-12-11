@@ -43,12 +43,15 @@ export default function Hero() {
 
             {/* Contenu : texte et boutons à gauche, vidéo à droite sur grand écran ; empilés sur mobile */}
             <div
-                className="relative z-10 w-full max-w-6xl mx-auto px-6 pt-[clamp(4rem,11svh,7rem)] pb-[clamp(2rem,6svh,4rem)] md:pt-32 md:pb-16 grid grid-cols-1 gap-[clamp(1.25rem,3svh,2.25rem)] md:gap-8 lg:gap-x-12 lg:gap-y-8 items-center text-center md:text-left
+                className="relative z-10 w-full max-w-6xl mx-auto px-6 pt-[clamp(4rem,11svh,7rem)] pb-[clamp(2rem,6svh,4rem)] md:pt-32 md:pb-16 grid grid-cols-1 gap-[clamp(1rem,3svh,2.25rem)] md:gap-8 lg:gap-x-12 lg:gap-y-8 items-center text-center md:text-left
                     [grid-template-areas:'intro'_'video'_'cta'] lg:grid-cols-[5fr_6fr] lg:[grid-template-areas:'intro_video'_'cta_video']"
             >
                 <motion.div {...reveal(0)} className="[grid-area:intro] flex flex-col items-center md:items-start lg:self-end">
+                    <p className="mb-1.5 md:mb-3 text-xs md:text-sm font-semibold uppercase tracking-[0.2em] text-studio-neon">
+                        Développeur web à Compiègne
+                    </p>
                     <h1 className="w-full flex flex-col items-center md:items-start">
-                        <span className="sr-only">Hugo Ferreira, création de sites web sur-mesure</span>
+                        <span className="sr-only">Hugo Ferreira, développeur web à Compiègne</span>
                         <span aria-hidden="true" className="flex flex-col items-center md:items-start w-full">
                             {/* Mobile : nom sur une seule ligne, taille calée sur la largeur de l'écran */}
                             <span className="block md:hidden whitespace-nowrap text-[clamp(1.75rem,9.5vw,3rem)] font-black text-white leading-none uppercase tracking-tight">
@@ -65,7 +68,7 @@ export default function Hero() {
                         </span>
                     </h1>
 
-                    <p className="max-w-xl text-studio-accent/80 text-sm md:text-lg leading-relaxed mt-[clamp(0.75rem,1.8svh,1.25rem)] md:mt-4">
+                    <p className="max-w-xl text-studio-accent/80 text-sm md:text-lg leading-relaxed mt-[clamp(0.5rem,1.8svh,1.25rem)] md:mt-4">
                         Vitrine, réservation ou boutique en ligne pour commerçants et artisans : je m&apos;occupe de tout, et
                         je reste à vos côtés après la mise en ligne.
                     </p>
@@ -73,7 +76,7 @@ export default function Hero() {
 
                 <motion.div {...reveal(0.15)} id="presentation" className="[grid-area:video] w-full scroll-mt-8">
                     <VideoPlayer className="shadow-2xl shadow-black/60" />
-                    <p className="mt-2 md:mt-3 text-xs md:text-sm text-white/60 text-center md:text-left">
+                    <p className="mt-1 md:mt-3 text-xs md:text-sm text-white/60 text-center md:text-left">
                         Qui je suis et comment je peux vous aider, en 3 minutes.
                     </p>
                 </motion.div>

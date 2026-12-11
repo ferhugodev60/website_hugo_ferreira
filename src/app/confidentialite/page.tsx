@@ -3,7 +3,12 @@ import Link from "next/link";
 import LegalPage from "@/components/layout/LegalPage";
 import { site } from "@/data/site";
 
-export const metadata: Metadata = { title: "Politique de confidentialité" };
+// Page utile mais sans intérêt dans Google : on la garde hors des résultats
+export const metadata: Metadata = {
+    title: "Politique de confidentialité",
+    alternates: { canonical: "/confidentialite" },
+    robots: { index: false, follow: true },
+};
 
 export default function Confidentialite() {
     const { email } = site.legal;

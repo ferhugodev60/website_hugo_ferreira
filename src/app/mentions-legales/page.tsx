@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/layout/LegalPage";
 import { site } from "@/data/site";
 
-export const metadata: Metadata = { title: "Mentions légales" };
+// Page utile mais sans intérêt dans Google : on la garde hors des résultats
+export const metadata: Metadata = {
+    title: "Mentions légales",
+    alternates: { canonical: "/mentions-legales" },
+    robots: { index: false, follow: true },
+};
 
 export default function MentionsLegales() {
     const { address, email, phone, siret, host } = site.legal;

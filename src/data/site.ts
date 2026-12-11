@@ -4,7 +4,13 @@
  */
 export const site = {
     name: "Hugo Ferreira",
-    url: "https://hugo-ferreira.fr",
+    /** Adresse officielle du site : la version avec www, vers laquelle Vercel redirige. */
+    url: "https://www.hugo-ferreira.fr",
+    /** Ville de rattachement, utilisée pour le référencement local. */
+    city: "Compiègne",
+    postalCode: "60200",
+    region: "Hauts-de-France",
+    department: "Oise",
 
     /** Vidéo de présentation, affichée dans l'accueil. Un encadré « Vidéo à venir » s'affiche tant que src est null. */
     video: {
