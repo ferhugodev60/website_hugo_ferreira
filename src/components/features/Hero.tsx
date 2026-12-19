@@ -27,9 +27,9 @@ export default function Hero() {
                 <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:56px_56px] [-webkit-mask-image:radial-gradient(ellipse_70%_60%_at_50%_45%,black,transparent)] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_45%,black,transparent)]" />
                 {/* Lueurs en dégradés radiaux, sans filtre de flou : Safari iOS affiche les grands flous en blocs carrés */}
                 {/* Lueur principale : derrière la vidéo (à droite sur grand écran, au centre sur mobile) */}
-                <div className="absolute left-1/2 top-[58%] lg:left-[70%] lg:top-1/2 h-[44rem] w-[44rem] md:h-[60rem] md:w-[60rem] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(circle,rgba(57,255,20,0.20)_0%,rgba(57,255,20,0.07)_35%,transparent_65%)]" />
+                <div className="absolute left-1/2 top-[58%] lg:left-[70%] lg:top-1/2 h-[44rem] w-[44rem] md:h-[60rem] md:w-[60rem] -translate-x-1/2 -translate-y-1/2 will-change-transform animate-glow-drift bg-[radial-gradient(circle,rgba(57,255,20,0.20)_0%,rgba(57,255,20,0.07)_35%,transparent_65%)]" />
                 {/* Lueur secondaire : en haut à gauche, derrière le nom */}
-                <div className="absolute -left-48 -top-48 h-[36rem] w-[36rem] md:h-[48rem] md:w-[48rem] bg-[radial-gradient(circle,rgba(16,185,129,0.12)_0%,transparent_65%)]" />
+                <div className="absolute -left-48 -top-48 h-[36rem] w-[36rem] md:h-[48rem] md:w-[48rem] will-change-transform animate-glow-drift-alt bg-[radial-gradient(circle,rgba(16,185,129,0.12)_0%,transparent_65%)]" />
                 {/* Transition douce vers la section suivante */}
                 <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-studio-black to-transparent" />
             </div>

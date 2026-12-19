@@ -23,6 +23,27 @@
         100% { transform: translateY(100%); }
     }
 
+    /* Lueurs de l'accueil : lente dérive. « transform » s'ajoute aux classes translate-* sans les écraser */
+    --animate-glow-drift: glow-drift 16s ease-in-out infinite;
+    --animate-glow-drift-alt: glow-drift-alt 21s ease-in-out infinite;
+
+    /* Grande lueur : parcourt toute la largeur de l'accueil */
+    @keyframes glow-drift {
+        0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+        20% { transform: translate3d(-22vw, -14vh, 0) scale(1.12); }
+        40% { transform: translate3d(-38vw, 12vh, 0) scale(0.9); }
+        60% { transform: translate3d(-12vw, 20vh, 0) scale(1.08); }
+        80% { transform: translate3d(8vw, -12vh, 0) scale(0.95); }
+    }
+
+    /* Petite lueur : part du coin haut gauche et traverse l'écran */
+    @keyframes glow-drift-alt {
+        0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+        25% { transform: translate3d(30vw, 18vh, 0) scale(1.2); }
+        50% { transform: translate3d(55vw, -4vh, 0) scale(1); }
+        75% { transform: translate3d(20vw, 40vh, 0) scale(1.15); }
+    }
+
     /* Mapping des variables système shadcn vers ton thème */
     --radius: 0.625rem;
     --color-background: var(--color-studio-black);
@@ -93,5 +114,13 @@
         min-height: 100vh;
         -webkit-font-smoothing: antialiased;
         background-color: var(--color-studio-black);
+    }
+}
+
+/* Réglage « réduire les animations » : les lueurs bougent toujours, mais beaucoup plus lentement */
+@media (prefers-reduced-motion: reduce) {
+    .animate-glow-drift,
+    .animate-glow-drift-alt {
+        animation-duration: 60s;
     }
 }
