@@ -133,7 +133,7 @@ export default function Projects() {
                                 </span>
                             )}
                         </div>
-                        <div className="p-6">
+                        <div className="flex flex-1 flex-col p-6">
                             <div className="flex flex-wrap items-center gap-3">
                                 <h3 className="text-lg font-bold tracking-tight text-white">{project.title}</h3>
                                 {project.statusLabel && (
@@ -143,7 +143,7 @@ export default function Projects() {
                                 )}
                             </div>
                             <p className="mt-2 text-sm text-white/60 leading-relaxed">{project.summary}</p>
-                            <span className="mt-4 inline-block text-sm font-semibold text-studio-neon">
+                            <span className="mt-auto inline-block pt-4 text-sm font-semibold text-studio-neon">
                                 En savoir plus
                             </span>
                         </div>

@@ -5,7 +5,7 @@ export const projects: Project[] = [
         id: "01",
         title: "L'Atelier de la Route du Rhum",
         category: "Web",
-        coverUrl: "/images/projects/atelier-route-du-rhum.webp",
+        coverUrl: "/images/projects/atelier-route-du-rhum-v2.webp",
         summary: "Boutique en ligne, cartes cadeaux et réservation d'ateliers pour un artisan du rhum arrangé.",
         context: "Un artisan spécialisé dans le rhum arrangé, basé à Compiègne, qui voulait vendre ses bouteilles, ses cartes cadeaux et ses ateliers en ligne, sans disposer d'aucune plateforme e-commerce.",
         approach: "Un site e-commerce sur-mesure avec vente de bouteilles, achat de cartes cadeaux et réservation d'ateliers en ligne.",
