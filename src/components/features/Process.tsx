@@ -86,7 +86,7 @@ export default function Process() {
 
     return (
         <section id="deroule" className="w-full max-w-6xl mx-auto px-6 py-20">
-            <SectionHeader label="Déroulé" title="Comment on travaille ensemble" />
+            <SectionHeader title="Comment on travaille ensemble" />
             <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10">
                 {steps.map(({ name, text, Scene }, i) => (
                     <motion.li

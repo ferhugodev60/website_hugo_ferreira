@@ -4,13 +4,12 @@ import { motion, useReducedMotion } from "framer-motion";
 import SocialLinks from "@/components/layout/SocialLinks";
 import { TextHoverEffect } from "@/components/ui/text-hover-effect";
 import VideoPlayer from "@/components/ui/video-player";
+import { scrollToSection } from "@/lib/gsap";
 
 export default function Hero() {
     const prefersReducedMotion = useReducedMotion();
 
-    const scrollTo = (id: string) => {
-        document.getElementById(id)?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
-    };
+    const scrollTo = (id: string) => scrollToSection(id);
 
     // Apparition douce au chargement (désactivée si l'utilisateur limite les animations)
     const reveal = (delay: number) =>

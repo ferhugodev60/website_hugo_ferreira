@@ -11,7 +11,7 @@ export default function Projects() {
 
     return (
         <div className="w-full max-w-6xl mx-auto px-6 py-20">
-            <SectionHeader label="Réalisations" title="Mes projets" />
+            <SectionHeader title="Mes projets" />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {projects.map((project, index) => (

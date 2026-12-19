@@ -1,5 +1,8 @@
+export type OfferScene = "vitrine" | "contenu" | "reservation" | "boutique";
+
 export interface Offer {
     name: string;
+    scene: OfferScene;
     price: string;
     pitch: string;
     features: string[];
@@ -8,6 +11,7 @@ export interface Offer {
 export const offers: Offer[] = [
     {
         name: "Site vitrine",
+        scene: "vitrine",
         price: "1 200 €",
         pitch: "Présenter votre activité et être contacté facilement.",
         features: [
@@ -19,6 +23,7 @@ export const offers: Offer[] = [
     },
     {
         name: "Vitrine + gestion du contenu",
+        scene: "contenu",
         price: "1 790 €",
         pitch: "Mettre à jour vos actualités et vos pages vous-même.",
         features: [
@@ -30,6 +35,7 @@ export const offers: Offer[] = [
     },
     {
         name: "Réservation en ligne",
+        scene: "reservation",
         price: "2 800 €",
         pitch: "Recevoir des réservations, même quand vous êtes fermé.",
         features: [
@@ -41,6 +47,7 @@ export const offers: Offer[] = [
     },
     {
         name: "Boutique en ligne",
+        scene: "boutique",
         price: "3 290 €",
         pitch: "Vendre vos produits directement sur votre site.",
         features: [

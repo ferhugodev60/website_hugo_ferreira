@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { getLenis } from "@/lib/gsap";
 import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { X, Globe, Clock } from "lucide-react";
@@ -17,8 +18,10 @@ export default function ProjectModal() {
         if (!isModalOpen) return;
         const original = document.body.style.overflow;
         document.body.style.overflow = "hidden";
+        getLenis()?.stop(); // Lenis ne doit pas faire défiler la page derrière la modale
         return () => {
             document.body.style.overflow = original;
+            getLenis()?.start();
         };
     }, [isModalOpen]);
 
@@ -70,6 +73,7 @@ export default function ProjectModal() {
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.9, y: 20 }}
                         className="relative w-full h-[100dvh] flex flex-col overflow-hidden md:h-auto md:block md:max-w-4xl md:max-h-[85vh] md:overflow-y-auto bg-[#0a0a0a] border-0 md:border md:border-white/10 rounded-none md:rounded-2xl shadow-2xl"
+                        data-lenis-prevent
                     >
                         <button
                             onClick={closeModal}

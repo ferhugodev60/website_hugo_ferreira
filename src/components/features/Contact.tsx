@@ -35,7 +35,7 @@ export default function Contact() {
         <section className="w-full max-w-6xl mx-auto px-6 py-32 relative">
             <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_55%,rgba(57,255,20,0.06),transparent_70%)] pointer-events-none" />
 
-            <SectionHeader label="Contact" title="Réservez votre appel gratuit de 20 minutes" />
+            <SectionHeader title="Réservez votre appel gratuit de 20 minutes" />
 
             <motion.div
                 initial={{ opacity: 0, y: 30 }}

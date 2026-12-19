@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 import { Inter } from "next/font/google";
 import { site } from "@/data/site";
+import SmoothScroll from "@/components/layout/SmoothScroll";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -84,6 +86,9 @@ export default function RootLayout({
             className={`${inter.className} antialiased`}
             suppressHydrationWarning={true}
         >
+        {/* Défilement fluide (Lenis + GSAP) */}
+        <SmoothScroll />
+
         {/* Effet de grain visuel */}
         <div className="fixed inset-0 pointer-events-none z-50 opacity-[0.03] bg-grain" />
 
