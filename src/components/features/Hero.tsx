@@ -1,7 +1,6 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import SocialLinks from "@/components/layout/SocialLinks";
 import { TextHoverEffect } from "@/components/ui/text-hover-effect";
 import VideoPlayer from "@/components/ui/video-player";
 import { scrollToSection } from "@/lib/gsap";
@@ -23,11 +22,6 @@ export default function Hero() {
 
     return (
         <section className="relative min-h-svh w-full overflow-hidden bg-studio-black flex items-center">
-            {/* Réseaux sociaux : centrés sur mobile, en haut à droite sur desktop */}
-            <div className="absolute top-5 md:top-10 inset-x-0 md:inset-x-auto md:right-10 z-20 flex justify-center md:justify-end px-6">
-                <SocialLinks />
-            </div>
-
             {/* Fond : lueurs vertes et grille discrète, dans l'esprit de la miniature vidéo */}
             <div aria-hidden="true" className="absolute inset-0 z-0 pointer-events-none">
                 <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:56px_56px] [-webkit-mask-image:radial-gradient(ellipse_70%_60%_at_50%_45%,black,transparent)] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_45%,black,transparent)]" />
@@ -42,7 +36,7 @@ export default function Hero() {
 
             {/* Contenu : texte et boutons à gauche, vidéo à droite sur grand écran ; empilés sur mobile */}
             <div
-                className="relative z-10 w-full max-w-6xl mx-auto px-6 pt-[clamp(4rem,11svh,7rem)] pb-[clamp(2rem,6svh,4rem)] md:pt-32 md:pb-16 grid grid-cols-1 gap-[clamp(1rem,3svh,2.25rem)] md:gap-8 lg:gap-x-12 lg:gap-y-8 items-center text-center md:text-left
+                className="relative z-10 w-full max-w-6xl mx-auto px-6 pt-[clamp(5rem,13svh,7.5rem)] pb-[clamp(2rem,6svh,4rem)] md:pt-32 md:pb-16 grid grid-cols-1 gap-[clamp(1rem,3svh,2.25rem)] md:gap-8 lg:gap-x-12 lg:gap-y-8 items-center text-center md:text-left
                     [grid-template-areas:'intro'_'video'_'cta'] lg:grid-cols-[5fr_6fr] lg:[grid-template-areas:'intro_video'_'cta_video']"
             >
                 <motion.div {...reveal(0)} className="[grid-area:intro] flex flex-col items-center md:items-start lg:self-end">
@@ -68,7 +62,7 @@ export default function Hero() {
                         </span>
                     </h1>
 
-                    <p className="max-w-xl text-studio-accent/80 text-sm md:text-lg leading-relaxed mt-[clamp(0.5rem,1.8svh,1.25rem)] md:mt-4">
+                    <p className="max-w-xl text-studio-accent/80 text-sm md:text-lg leading-relaxed mt-[clamp(0.5rem,1.8svh,1.25rem)] md:mt-0">
                         Vitrine, réservation ou boutique en ligne pour commerçants et artisans : je m&apos;occupe de tout, et
                         je reste à vos côtés après la mise en ligne.
                     </p>

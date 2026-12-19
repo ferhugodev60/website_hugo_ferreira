@@ -8,12 +8,16 @@ import MaintenanceBanner from "@/components/features/MaintenanceBanner";
 import Process from "@/components/features/Process";
 import Hero from "@/components/features/Hero";
 import SiteFooter from "@/components/layout/SiteFooter";
+import SiteNavbar from "@/components/layout/SiteNavbar";
 
 export default function Home() {
     return (
         <div className="bg-studio-black">
             {/* Composant de la modale (toujours présent pour l'état global) */}
             <ProjectModal />
+
+            {/* Barre de navigation flottante, réduite au défilement */}
+            <SiteNavbar />
 
             {/* Section d'accueil avec le bouton CTA */}
             <Hero />
