@@ -1,16 +1,109 @@
+"use client";
+
+import type { MouseEvent } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { scrollToSection } from "@/lib/gsap";
+
+type FooterLink = { label: string; href: string; section?: string; external?: boolean };
+
+const COLUMNS: { title: string; links: FooterLink[] }[] = [
+    {
+        title: "Pages",
+        links: [
+            { label: "Projets", href: "/#projects", section: "projects" },
+            { label: "Déroulé", href: "/#deroule", section: "deroule" },
+            { label: "Offres", href: "/#offres", section: "offres" },
+            { label: "Maintenance", href: "/#maintenance", section: "maintenance" },
+            { label: "Présentation", href: "/#presentation", section: "presentation" },
+        ],
+    },
+    {
+        title: "Réseaux",
+        links: [
+            { label: "Instagram", href: "https://instagram.com/hugo_frr60", external: true },
+            { label: "GitHub", href: "https://github.com/ferhugodev60", external: true },
+        ],
+    },
+    {
+        title: "Légal",
+        links: [
+            { label: "Mentions légales", href: "/mentions-legales" },
+            { label: "Confidentialité", href: "/confidentialite" },
+        ],
+    },
+    {
+        title: "Contact",
+        links: [
+            { label: "07 68 97 60 12", href: "tel:+33768976012", external: true },
+            { label: "Demander un devis", href: "/#contact", section: "contact" },
+        ],
+    },
+];
 
 export default function SiteFooter() {
+    const pathname = usePathname();
+
+    // Sur l'accueil, défilement fluide (Lenis) jusqu'à la section au lieu d'un saut
+    const onSectionClick = (event: MouseEvent<HTMLAnchorElement>, section?: string) => {
+        if (!section || pathname !== "/") return;
+        event.preventDefault();
+        scrollToSection(section);
+    };
+
     return (
-        <footer className="py-6 px-6 text-center border-t border-white/5">
-            <p className="mb-3 text-xs text-white/60">
-                Hugo Ferreira, développeur web à Compiègne (Oise). Sites sur-mesure pour commerçants et artisans,
-                partout en France.
-            </p>
-            <div className="flex flex-col items-center gap-2 text-xs text-white/60 sm:flex-row sm:justify-center sm:gap-6">
-                <span>© 2026 Hugo Ferreira</span>
-                <Link href="/mentions-legales" className="py-2 hover:text-studio-neon transition-colors">Mentions légales</Link>
-                <Link href="/confidentialite" className="py-2 hover:text-studio-neon transition-colors">Confidentialité</Link>
+        <footer className="relative overflow-hidden border-t border-white/5 bg-[#0d0d0d]">
+            <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-14 px-6 pt-20 md:grid-cols-[1fr_auto] md:gap-10 md:pt-24">
+                {/* Marque */}
+                <div>
+                    <p className="text-sm text-white/50">© {new Date().getFullYear()} Hugo Ferreira. Tous droits réservés.</p>
+                    <p className="mt-2 max-w-xs text-sm text-white/35 leading-relaxed">
+                        Développeur web à Compiègne (Oise). Sites sur-mesure pour commerçants et artisans, partout en France.
+                    </p>
+                </div>
+
+                {/* Colonnes de liens */}
+                <nav aria-label="Pied de page" className="grid grid-cols-2 gap-x-10 gap-y-12 sm:grid-cols-4 lg:gap-x-16">
+                    {COLUMNS.map((column) => (
+                        <div key={column.title}>
+                            <h2 className="text-sm font-semibold text-white">{column.title}</h2>
+                            <ul className="mt-5 flex flex-col gap-4">
+                                {column.links.map((link) => (
+                                    <li key={link.label}>
+                                        {link.external ? (
+                                            <a
+                                                href={link.href}
+                                                {...(link.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
+                                                className="text-sm text-white/70 transition-colors hover:text-studio-neon"
+                                            >
+                                                {link.label}
+                                            </a>
+                                        ) : (
+                                            <Link
+                                                href={link.href}
+                                                onClick={(event) => onSectionClick(event, link.section)}
+                                                className="text-sm text-white/70 transition-colors hover:text-studio-neon"
+                                            >
+                                                {link.label}
+                                            </Link>
+                                        )}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                </nav>
+            </div>
+
+            {/* Grand nom blanc qui s'efface et se floute vers le bas, coupé par le bord de la page */}
+            <div aria-hidden="true" className="pointer-events-none relative mt-16 select-none md:mt-24">
+                <p className="-mb-[0.2em] whitespace-nowrap text-center text-[13.5vw] font-black leading-none tracking-tight text-white [mask-image:linear-gradient(to_bottom,#000_30%,transparent_92%)]">
+                    Hugo Ferreira
+                </p>
+                {/* Flou progressif : trois couches de plus en plus floues vers le bas */}
+                <div className="absolute inset-x-0 bottom-0 h-[70%] backdrop-blur-[2px] [mask-image:linear-gradient(to_bottom,transparent,#000_40%)]" />
+                <div className="absolute inset-x-0 bottom-0 h-[55%] backdrop-blur-[6px] [mask-image:linear-gradient(to_bottom,transparent,#000_50%)]" />
+                <div className="absolute inset-x-0 bottom-0 h-[40%] backdrop-blur-[14px] [mask-image:linear-gradient(to_bottom,transparent,#000_60%)]" />
             </div>
         </footer>
     );
