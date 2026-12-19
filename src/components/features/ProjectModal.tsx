@@ -6,6 +6,7 @@ import { X } from "lucide-react";
 import { gsap, getLenis, scrollToSection } from "@/lib/gsap";
 import { useUIStore } from "@/store/useUIStore";
 import { projects } from "@/data/projects";
+import LaptopMockup from "@/components/ui/laptop-mockup";
 
 /*
  * Fiche projet plein écran, dans le style du site : le panneau monte depuis le bas (GSAP),
@@ -61,7 +62,9 @@ export default function ProjectModal() {
         if (reduceMotion()) return;
         const ctx = gsap.context(() => {
             gsap.from("[data-reveal]", { y: 30, opacity: 0, stagger: 0.08, duration: 0.8, delay: 0.25, ease: "power3.out" });
-            gsap.from("[data-cover]", { scale: 1.06, opacity: 0, duration: 1.1, delay: 0.35, ease: "power3.out" });
+            // L'ordinateur apparaît, puis son écran s'ouvre
+            gsap.from("[data-laptop]", { y: 40, opacity: 0, duration: 0.9, delay: 0.35, ease: "power3.out" });
+            gsap.from("[data-laptop-lid]", { rotateX: -88, duration: 1.4, delay: 0.55, ease: "power3.out" });
         }, panel);
         return () => ctx.revert();
     }, [isModalOpen, project?.id]);
@@ -166,30 +169,27 @@ export default function ProjectModal() {
                         </div>
                     </header>
 
-                    {/* Capture du site */}
-                    <div className="relative mt-14 overflow-hidden rounded-3xl border border-white/10 bg-[#111311] p-2 md:mt-20">
-                        <div
-                            data-cover
-                            className="relative aspect-video overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_120%,rgba(57,255,20,0.18),transparent_70%)] bg-white/[0.03]"
-                        >
+                    {/* Capture du site, affichée sur un ordinateur portable */}
+                    <div className="mx-auto mt-14 max-w-4xl md:mt-20">
+                        <LaptopMockup>
                             {project.coverUrl ? (
                                 <Image
                                     src={project.coverUrl}
                                     alt={`Page d'accueil du site ${project.title}`}
                                     fill
-                                    sizes="(min-width: 1024px) 1008px, 100vw"
+                                    sizes="(min-width: 1024px) 760px, 90vw"
                                     className="object-cover object-top"
                                 />
                             ) : (
-                                <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center px-6 text-center text-3xl md:text-5xl font-bold tracking-tight text-white/20">
+                                <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_50%_120%,rgba(57,255,20,0.18),transparent_70%)] px-6 text-center text-2xl md:text-4xl font-bold tracking-tight text-white/20">
                                     {project.title}
                                 </span>
                             )}
-                        </div>
+                        </LaptopMockup>
                     </div>
 
                     {/* Le besoin, la réalisation, le résultat */}
-                    <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+                    <div className="mt-16 grid grid-cols-1 gap-4 md:mt-24 md:grid-cols-3">
                         {blocks.map((block) => (
                             <section key={block.title} data-reveal className="rounded-3xl border border-white/10 bg-[#111311] p-6 md:p-8">
                                 <h3 className="text-lg md:text-xl font-bold tracking-tight text-white">{block.title}</h3>
