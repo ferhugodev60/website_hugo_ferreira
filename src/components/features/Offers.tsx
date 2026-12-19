@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type PointerEvent } from "react";
-import { Activity, Briefcase, CalendarDays, Check, Gift, ShoppingBag } from "lucide-react";
+import { Check } from "lucide-react";
 import { offers } from "@/data/offers";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { OfferSceneView, buildSceneTimeline, restoreScenes } from "@/components/features/offers/OfferScenes";
@@ -13,13 +13,6 @@ const titleEnd = ["pas", "un", "modèle", "tout", "fait"];
 const priceFormat = new Intl.NumberFormat("fr-FR");
 const formatPrice = (value: number) => `${priceFormat.format(Math.round(value))} €`;
 const priceValue = (price: string) => Number(price.replace(/\D/g, ""));
-
-const customNeeds = [
-    { label: "Boutique", Icon: ShoppingBag },
-    { label: "Réservation", Icon: CalendarDays },
-    { label: "Espace pro", Icon: Briefcase },
-    { label: "Cartes cadeaux", Icon: Gift },
-];
 
 // Le halo vert suit la souris sur la carte survolée
 function trackSpotlight(event: PointerEvent<HTMLElement>) {
@@ -164,7 +157,7 @@ export default function Offers() {
                         });
                     });
 
-                    // 6. Cartes « sur-mesure » et « maintenance »
+                    // 6. Carte « sur-mesure »
                     gsap.from(q("[data-extra]"), {
                         y: 40,
                         opacity: 0,
@@ -172,14 +165,6 @@ export default function Offers() {
                         duration: 0.9,
                         ease: "power3.out",
                         scrollTrigger: { trigger: q("[data-extras]")[0], start: "top 88%", toggleActions: "play none none none" },
-                    });
-                    gsap.from(q("[data-need]"), {
-                        scale: 0.6,
-                        opacity: 0,
-                        stagger: 0.07,
-                        duration: 0.5,
-                        ease: "back.out(2)",
-                        scrollTrigger: { trigger: q("[data-extras]")[0], start: "top 75%", toggleActions: "play none none none" },
                     });
 
                     // 7. Bouton magnétique : il se laisse attirer par la souris
@@ -298,64 +283,22 @@ export default function Offers() {
                 ))}
             </div>
 
-            <div data-extras className="relative mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div data-extras className="relative mt-4">
                 <div data-extra onPointerMove={trackSpotlight} className={glowCard}>
                     <div aria-hidden="true" className={glowBorder} />
-                    <div className={`${cardSurface} p-6`}>
+                    <div className={`${cardSurface} p-6 md:flex-row md:items-center md:gap-10`}>
                         <div aria-hidden="true" className={glowInner} />
-                        <h3 className="relative text-lg font-bold text-white tracking-tight">Projet sur-mesure</h3>
-                        <p className="relative mt-2 text-sm text-white/60 leading-relaxed">
-                            Boutique, réservation, espace professionnel, cartes cadeaux : quand votre projet combine
-                            plusieurs besoins, je le chiffre sur devis.
-                        </p>
-                        <ul aria-hidden="true" className="relative mt-5 flex flex-wrap gap-2">
-                            {customNeeds.map(({ label, Icon }) => (
-                                <li
-                                    key={label}
-                                    data-need
-                                    className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-white/80"
-                                >
-                                    <Icon size={13} className="text-studio-neon" />
-                                    {label}
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                </div>
-
-                <div data-extra onPointerMove={trackSpotlight} className={glowCard}>
-                    <div aria-hidden="true" className={glowBorder} />
-                    <div className={`${cardSurface} p-6`}>
-                        <div aria-hidden="true" className={glowInner} />
-                        <div className="relative flex flex-wrap items-center gap-2">
-                            <h3 className="text-lg font-bold text-white tracking-tight">Maintenance</h3>
-                            <span className="rounded-full bg-studio-neon/15 px-2.5 py-0.5 text-xs font-semibold text-studio-neon">
-                                1er mois offert
-                            </span>
+                        <div className="relative md:flex-1">
+                            <h3 className="text-lg font-bold text-white tracking-tight">Projet sur-mesure</h3>
+                            <p className="mt-2 text-sm text-white/60 leading-relaxed">
+                                Boutique, réservation, espace professionnel, cartes cadeaux : quand votre projet combine
+                                plusieurs besoins, je construis une offre sur mesure.
+                            </p>
                         </div>
-                        <p className="relative mt-2 text-sm text-white/60 leading-relaxed">
-                            Ensuite 45 € par mois si vous le souhaitez, sans engagement : mises à jour techniques,
-                            surveillance, petites modifications et corrections.
+                        {/* Même présentation que le prix des cartes, à la place d'un montant */}
+                        <p className="relative mt-5 shrink-0 text-sm text-white/60 md:mt-0">
+                            Prix <span className="text-xl font-bold text-white">sur devis</span>
                         </p>
-                        {/* Tracé de « surveillance » qui défile en continu */}
-                        <div aria-hidden="true" className="relative mt-5 flex items-center gap-3">
-                            <span className="relative flex h-2.5 w-2.5">
-                                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-studio-neon opacity-60 motion-reduce:hidden" />
-                                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-studio-neon" />
-                            </span>
-                            <span className="text-xs text-white/60">Surveillance active</span>
-                            <Activity size={14} className="text-studio-neon/70" />
-                            <svg viewBox="0 0 240 28" className="heartbeat h-7 flex-1" preserveAspectRatio="none">
-                                <path
-                                    d="M0 14 H70 L80 14 L88 3 L98 25 L106 9 L112 14 H170 L178 14 L186 5 L194 22 L200 14 H240"
-                                    fill="none"
-                                    stroke="#39FF14"
-                                    strokeWidth="1.5"
-                                    strokeLinejoin="round"
-                                    strokeLinecap="round"
-                                />
-                            </svg>
-                        </div>
                     </div>
                 </div>
             </div>

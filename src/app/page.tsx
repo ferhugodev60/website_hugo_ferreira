@@ -4,6 +4,7 @@ import Projects from "@/components/features/Projects";
 import Contact from "@/components/features/Contact";
 import ProjectModal from "@/components/features/ProjectModal";
 import Offers from "@/components/features/Offers";
+import MaintenanceBanner from "@/components/features/MaintenanceBanner";
 import Process from "@/components/features/Process";
 import Hero from "@/components/features/Hero";
 import SiteFooter from "@/components/layout/SiteFooter";
@@ -24,6 +25,9 @@ export default function Home() {
             <Process />
 
             <Offers />
+
+            {/* Bannière pleine largeur : la maintenance mise en avant */}
+            <MaintenanceBanner />
 
             {/* Section Contact avec effet de dégradé néon */}
             <section id="contact" className="relative z-10 bg-[linear-gradient(to_bottom,transparent,rgba(57,255,20,0.02))]">
