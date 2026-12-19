@@ -54,20 +54,20 @@ export default function SiteFooter() {
     return (
         <footer className="relative overflow-hidden border-t border-white/5 bg-[#0d0d0d]">
             <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-14 px-6 pt-20 md:grid-cols-[1fr_auto] md:gap-10 md:pt-24">
-                {/* Marque */}
-                <div>
+                {/* Copyright : sous les liens et centré sur mobile, à gauche sur desktop */}
+                <div className="order-last text-center md:order-first md:text-left">
                     <p className="text-sm text-white/50">© {new Date().getFullYear()} Hugo Ferreira. Tous droits réservés.</p>
-                    <p className="mt-2 max-w-xs text-sm text-white/35 leading-relaxed">
+                    <p className="mx-auto mt-2 max-w-xs text-sm text-white/35 leading-relaxed md:mx-0">
                         Développeur web à Compiègne (Oise). Sites sur-mesure pour commerçants et artisans, partout en France.
                     </p>
                 </div>
 
                 {/* Colonnes de liens */}
-                <nav aria-label="Pied de page" className="grid grid-cols-2 gap-x-10 gap-y-12 sm:grid-cols-4 lg:gap-x-16">
+                <nav aria-label="Pied de page" className="grid grid-cols-2 gap-x-6 gap-y-12 text-center sm:grid-cols-4 md:text-left lg:gap-x-16">
                     {COLUMNS.map((column) => (
                         <div key={column.title}>
                             <h2 className="text-sm font-semibold text-white">{column.title}</h2>
-                            <ul className="mt-5 flex flex-col gap-4">
+                            <ul className="mt-5 flex flex-col items-center gap-4 md:items-start">
                                 {column.links.map((link) => (
                                     <li key={link.label}>
                                         {link.external ? (
