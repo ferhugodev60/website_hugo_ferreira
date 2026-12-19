@@ -57,11 +57,12 @@ export default function Hero() {
                                 HUGO FERREIRA
                             </span>
                             {/* Desktop : HUGO plein, FERREIRA avec l'effet interactif au survol */}
-                            <span className="hidden md:block text-8xl font-black text-white leading-none uppercase tracking-tighter">
+                            {/* Léger retrait : compense la marge intégrée au « H » pour l'aligner sur le texte */}
+                            <span className="hidden md:block -ml-[0.047em] text-8xl font-black text-white leading-none uppercase tracking-tighter">
                                 HUGO
                             </span>
                             {/* Desktop : effet interactif au survol de la souris */}
-                            <span className="hidden md:block h-[6.5rem] w-full -mt-4 -ml-1 overflow-visible">
+                            <span className="hidden md:block h-[6.5rem] w-full -mt-4 overflow-visible">
                                 <TextHoverEffect text="FERREIRA" />
                             </span>
                         </span>

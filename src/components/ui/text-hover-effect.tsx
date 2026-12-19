@@ -1,5 +1,5 @@
 "use client";
-import React, { useRef, useEffect, useState } from "react";
+import React, { useRef, useEffect, useLayoutEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 export const TextHoverEffect = ({
@@ -32,8 +32,24 @@ export const TextHoverEffect = ({
         }
     }, [cursor]);
 
-    // FIX DESKTOP : On utilise une valeur négative (-4) pour coller au bord gauche
-    const textX = isMobile ? "50%" : "-4";
+    // Desktop : on décale le texte de la marge intégrée à la première lettre,
+    // pour que le trait du « F » tombe pile sur le bord gauche, comme le reste du texte.
+    const textRef = useRef<SVGTextElement>(null);
+    const [inkOffset, setInkOffset] = useState(0);
+    useLayoutEffect(() => {
+        const node = textRef.current;
+        if (!node || isMobile) return;
+        const measure = () => {
+            const style = getComputedStyle(node);
+            const context = document.createElement("canvas").getContext("2d");
+            if (!context) return;
+            context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+            setInkOffset(context.measureText(text).actualBoundingBoxLeft);
+        };
+        measure();
+        document.fonts?.ready.then(measure);
+    }, [isMobile, text]);
+    const textX = isMobile ? "50%" : `${inkOffset}`;
     const anchor = isMobile ? "middle" : "start";
 
     return (
@@ -77,6 +93,7 @@ export const TextHoverEffect = ({
             </defs>
 
             <text
+                ref={textRef}
                 x={textX}
                 y="50%"
                 textAnchor={anchor}
