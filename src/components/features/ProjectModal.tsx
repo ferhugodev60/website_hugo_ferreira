@@ -1,158 +1,218 @@
 "use client";
 
-import { useEffect } from "react";
-import { getLenis } from "@/lib/gsap";
+import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { X, Globe, Clock } from "lucide-react";
+import { X } from "lucide-react";
+import { gsap, getLenis, scrollToSection } from "@/lib/gsap";
 import { useUIStore } from "@/store/useUIStore";
 import { projects } from "@/data/projects";
 
-export default function ProjectModal() {
-    const { isModalOpen, selectedProjectId, closeModal } = useUIStore();
-    const project = projects.find(p => p.id === selectedProjectId);
-    const prefersReducedMotion = useReducedMotion();
+/*
+ * Fiche projet plein écran, dans le style du site : le panneau monte depuis le bas (GSAP),
+ * grand titre, capture du site, trois cartes (besoin, réalisation, résultat), bouton vert,
+ * et un lien vers le projet suivant en bas de page.
+ */
 
-    // Empêche le scroll de la page derrière la modale tant qu'elle est ouverte
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+const reduceMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+export default function ProjectModal() {
+    const { isModalOpen, selectedProjectId, openModal, closeModal } = useUIStore();
+    const index = projects.findIndex((p) => p.id === selectedProjectId);
+    const project = index >= 0 ? projects[index] : undefined;
+    const next = projects[(index + 1) % projects.length];
+
+    const overlayRef = useRef<HTMLDivElement>(null);
+    const panelRef = useRef<HTMLDivElement>(null);
+    const closeRef = useRef<HTMLButtonElement>(null);
+    const closingRef = useRef(false);
+
+    // Page figée derrière la fiche (scroll natif et Lenis)
     useEffect(() => {
         if (!isModalOpen) return;
         const original = document.body.style.overflow;
         document.body.style.overflow = "hidden";
-        getLenis()?.stop(); // Lenis ne doit pas faire défiler la page derrière la modale
+        getLenis()?.stop();
         return () => {
             document.body.style.overflow = original;
             getLenis()?.start();
         };
     }, [isModalOpen]);
 
-    const handleLiveView = (url?: string) => {
-        if (!url) return;
-        window.open(url, "_blank", "noopener,noreferrer");
+    // Ouverture : le panneau monte depuis le bas
+    useIsoLayoutEffect(() => {
+        if (!isModalOpen || !panelRef.current || !overlayRef.current) return;
+        closingRef.current = false;
+        closeRef.current?.focus({ preventScroll: true });
+        if (reduceMotion()) return;
+        const ctx = gsap.context(() => {
+            gsap.fromTo(overlayRef.current, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" });
+            gsap.fromTo(panelRef.current, { yPercent: 100 }, { yPercent: 0, duration: 0.8, ease: "power4.out" });
+        });
+        return () => ctx.revert();
+    }, [isModalOpen]);
+
+    // À chaque projet affiché : retour en haut et apparition du contenu
+    useIsoLayoutEffect(() => {
+        const panel = panelRef.current;
+        if (!isModalOpen || !panel || !project) return;
+        panel.scrollTop = 0;
+        if (reduceMotion()) return;
+        const ctx = gsap.context(() => {
+            gsap.from("[data-reveal]", { y: 30, opacity: 0, stagger: 0.08, duration: 0.8, delay: 0.25, ease: "power3.out" });
+            gsap.from("[data-cover]", { scale: 1.06, opacity: 0, duration: 1.1, delay: 0.35, ease: "power3.out" });
+        }, panel);
+        return () => ctx.revert();
+    }, [isModalOpen, project?.id]);
+
+    // Fermeture : le panneau redescend, puis la fiche est retirée
+    const requestClose = useCallback(() => {
+        if (closingRef.current) return;
+        closingRef.current = true;
+        if (reduceMotion() || !panelRef.current || !overlayRef.current) {
+            closeModal();
+            return;
+        }
+        gsap.to(overlayRef.current, { opacity: 0, duration: 0.4, ease: "power2.in" });
+        gsap.to(panelRef.current, { yPercent: 100, duration: 0.55, ease: "power3.in", onComplete: closeModal });
+    }, [closeModal]);
+
+    // Échap ferme la fiche
+    useEffect(() => {
+        if (!isModalOpen) return;
+        const onKey = (event: KeyboardEvent) => {
+            if (event.key === "Escape") requestClose();
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+    }, [isModalOpen, requestClose]);
+
+    const goToQuote = () => {
+        closeModal();
+        // Laisse la page se débloquer avant de faire défiler jusqu'au formulaire
+        requestAnimationFrame(() => scrollToSection("contact"));
     };
 
-    if (!project) return null;
+    if (!isModalOpen || !project) return null;
 
-    const ctaButton = (
-        <button
-            onClick={() => handleLiveView(project.liveUrl)}
-            disabled={!project.liveUrl}
-            className={`w-full font-semibold py-4 rounded-xl text-sm transition-all flex items-center justify-center gap-2
-                ${project.liveUrl
-                ? 'bg-white text-black hover:bg-studio-neon cursor-pointer shadow-[0_0_20px_rgba(255,255,255,0.05)]'
-                : 'bg-white/5 text-white/20 cursor-not-allowed'}`}
-        >
-            {project.liveUrl ? (
-                <Globe size={18} />
-            ) : project.comingSoon ? (
-                <Clock size={18} />
-            ) : (
-                <Globe size={18} />
-            )}
-            {project.liveUrl
-                ? "Voir le projet"
-                : project.comingSoon
-                ? project.statusLabel ?? "Bientôt disponible"
-                : "Projet hors ligne"}
-        </button>
-    );
+    const blocks = [
+        { title: "Le besoin", text: project.context },
+        { title: "Ce que j'ai fait", text: project.approach },
+        { title: "Le résultat", text: project.result },
+    ];
 
     return (
-        <AnimatePresence>
-            {isModalOpen && (
-                <div className="fixed inset-0 z-[100] flex items-center justify-center md:p-10">
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        onClick={closeModal}
-                        className="absolute inset-0 bg-studio-black/90 backdrop-blur-xl"
-                    />
+        <div className="fixed inset-0 z-[100]">
+            <div ref={overlayRef} onClick={requestClose} className="absolute inset-0 bg-black/80 backdrop-blur-md" />
 
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.9, y: 20 }}
-                        animate={{ opacity: 1, scale: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                        className="relative w-full h-[100dvh] flex flex-col overflow-hidden md:h-auto md:block md:max-w-4xl md:max-h-[85vh] md:overflow-y-auto bg-[#0a0a0a] border-0 md:border md:border-white/10 rounded-none md:rounded-2xl shadow-2xl"
-                        data-lenis-prevent
+            <div
+                ref={panelRef}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="project-title"
+                data-lenis-prevent
+                className="absolute inset-x-0 bottom-0 top-0 overflow-y-auto overscroll-contain bg-studio-black md:top-6 md:rounded-t-[2rem] md:border-t md:border-white/10"
+            >
+                {/* Barre du haut : reste visible pendant la lecture */}
+                <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-white/5 bg-studio-black/85 px-6 py-4 backdrop-blur-md md:px-10">
+                    <span className="truncate text-sm font-semibold text-white/60">{project.title}</span>
+                    <button
+                        ref={closeRef}
+                        type="button"
+                        onClick={requestClose}
+                        aria-label="Fermer la fiche du projet"
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition-colors hover:border-studio-neon/40 hover:text-white cursor-pointer"
                     >
-                        <button
-                            onClick={closeModal}
-                            aria-label="Fermer"
-                            className="absolute top-6 right-6 z-50 flex items-center justify-center h-9 w-9 rounded-full bg-white/5 border border-white/10 text-white/60 hover:text-white hover:border-white/20 hover:bg-white/10 transition-colors cursor-pointer"
-                        >
-                            <X size={18} />
-                        </button>
-
-                        <div className="flex-1 overflow-y-auto md:overflow-visible">
-                        <div className="grid grid-cols-1 md:grid-cols-2">
-                            {/* Colonne Gauche (Infos) */}
-                            <div className="relative overflow-hidden bg-black/50 p-8 border-b md:border-b-0 md:border-r border-white/5">
-                                {/* Fond animé façon marbrure, dans la teinte de la marque */}
-                                <div className="absolute inset-0 pointer-events-none">
-                                    <motion.div
-                                        className="absolute -top-40 -left-32 h-[28rem] w-[28rem] bg-[radial-gradient(circle,rgba(57,255,20,0.16)_0%,transparent_65%)]"
-                                        animate={prefersReducedMotion ? undefined : { x: [0, 40, -20, 0], y: [0, 30, -15, 0] }}
-                                        transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-                                    />
-                                    <motion.div
-                                        className="absolute -bottom-40 -right-32 h-[28rem] w-[28rem] bg-[radial-gradient(circle,rgba(52,211,153,0.12)_0%,transparent_65%)]"
-                                        animate={prefersReducedMotion ? undefined : { x: [0, -30, 20, 0], y: [0, -25, 15, 0] }}
-                                        transition={{ duration: 24, repeat: Infinity, ease: "easeInOut" }}
-                                    />
-                                </div>
-
-                                <div className="relative z-10">
-                                <span className="text-studio-neon text-[10px] font-bold uppercase tracking-[0.3em]">
-                                    Projet n°{Number(project.id)}
-                                </span>
-                                <h2 className="text-3xl md:text-4xl font-black text-white mt-4 leading-tight">
-                                    {project.title}
-                                </h2>
-                                {project.coverUrl && (
-                                    <div className="relative mt-8 aspect-video rounded-xl overflow-hidden border border-white/10">
-                                        <Image
-                                            src={project.coverUrl}
-                                            alt={`Page d'accueil du site ${project.title}`}
-                                            fill
-                                            sizes="(min-width: 768px) 400px, 100vw"
-                                            className="object-cover object-top"
-                                        />
-                                    </div>
-                                )}
-                                </div>
-                            </div>
-
-                            {/* Colonne Droite (Récit du projet & Action) */}
-                            <div className="p-8 flex flex-col justify-between">
-                                <div className="space-y-6">
-                                    <div className="space-y-2">
-                                        <p className="text-studio-neon/70 text-[10px] uppercase font-bold tracking-[0.2em]">Le contexte</p>
-                                        <p className="text-white/70 text-sm leading-relaxed">{project.context}</p>
-                                    </div>
-                                    <div className="space-y-2">
-                                        <p className="text-studio-neon/70 text-[10px] uppercase font-bold tracking-[0.2em]">L&apos;approche</p>
-                                        <p className="text-white/70 text-sm leading-relaxed">{project.approach}</p>
-                                    </div>
-                                    <div className="space-y-2">
-                                        <p className="text-studio-neon/70 text-[10px] uppercase font-bold tracking-[0.2em]">Le résultat</p>
-                                        <p className="text-white/70 text-sm leading-relaxed">{project.result}</p>
-                                    </div>
-                                </div>
-
-                                <div className="hidden md:block mt-10">
-                                    {ctaButton}
-                                </div>
-                            </div>
-                        </div>
-                        </div>
-
-                        {/* Barre fixe mobile : le CTA reste toujours visible, sans scroll */}
-                        <div className="md:hidden shrink-0 border-t border-white/10 p-4 bg-[#0a0a0a]">
-                            {ctaButton}
-                        </div>
-                    </motion.div>
+                        <X size={18} />
+                    </button>
                 </div>
-            )}
-        </AnimatePresence>
+
+                <article className="mx-auto w-full max-w-5xl px-6 pt-14 pb-24 md:pt-20 md:pb-30">
+                    {/* En-tête */}
+                    <header className="text-center">
+                        <h2
+                            id="project-title"
+                            data-reveal
+                            className="mx-auto max-w-3xl text-balance text-4xl md:text-6xl font-bold tracking-tight text-white leading-[1.05]"
+                        >
+                            {project.title}
+                        </h2>
+                        <p data-reveal className="mx-auto mt-5 max-w-xl text-sm md:text-base text-white/60 leading-relaxed">
+                            {project.summary}
+                        </p>
+                        <div data-reveal className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                            {project.liveUrl ? (
+                                <a
+                                    href={project.liveUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="w-full rounded-full bg-studio-neon px-7 py-3 text-sm font-semibold text-black shadow-[0_0_30px_rgba(57,255,20,0.35)] transition-[background-color,box-shadow] hover:bg-white hover:shadow-[0_0_40px_rgba(255,255,255,0.3)] sm:w-auto"
+                                >
+                                    Voir le site en ligne
+                                </a>
+                            ) : (
+                                <span className="w-full rounded-full border border-white/10 bg-white/5 px-7 py-3 text-sm font-semibold text-white/50 sm:w-auto">
+                                    {project.comingSoon ? project.statusLabel ?? "Bientôt disponible" : "Projet hors ligne"}
+                                </span>
+                            )}
+                            <button
+                                type="button"
+                                onClick={goToQuote}
+                                className="w-full rounded-full border border-white/15 px-7 py-3 text-sm font-semibold text-white transition-colors hover:border-studio-neon/50 hover:text-studio-neon sm:w-auto cursor-pointer"
+                            >
+                                Demander mon devis
+                            </button>
+                        </div>
+                    </header>
+
+                    {/* Capture du site */}
+                    <div className="relative mt-14 overflow-hidden rounded-3xl border border-white/10 bg-[#111311] p-2 md:mt-20">
+                        <div
+                            data-cover
+                            className="relative aspect-video overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_120%,rgba(57,255,20,0.18),transparent_70%)] bg-white/[0.03]"
+                        >
+                            {project.coverUrl ? (
+                                <Image
+                                    src={project.coverUrl}
+                                    alt={`Page d'accueil du site ${project.title}`}
+                                    fill
+                                    sizes="(min-width: 1024px) 1008px, 100vw"
+                                    className="object-cover object-top"
+                                />
+                            ) : (
+                                <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center px-6 text-center text-3xl md:text-5xl font-bold tracking-tight text-white/20">
+                                    {project.title}
+                                </span>
+                            )}
+                        </div>
+                    </div>
+
+                    {/* Le besoin, la réalisation, le résultat */}
+                    <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+                        {blocks.map((block) => (
+                            <section key={block.title} data-reveal className="rounded-3xl border border-white/10 bg-[#111311] p-6 md:p-8">
+                                <h3 className="text-lg md:text-xl font-bold tracking-tight text-white">{block.title}</h3>
+                                <p className="mt-3 text-sm text-white/60 leading-relaxed">{block.text}</p>
+                            </section>
+                        ))}
+                    </div>
+
+                    {/* Projet suivant */}
+                    {next && next.id !== project.id && (
+                        <button
+                            type="button"
+                            onClick={() => openModal(next.id)}
+                            className="group mt-16 flex w-full flex-col items-center gap-2 border-t border-white/10 pt-14 text-center cursor-pointer md:mt-24 md:pt-20"
+                        >
+                            <span className="text-sm text-white/50">Projet suivant</span>
+                            <span className="text-balance text-3xl md:text-5xl font-bold tracking-tight text-white transition-colors group-hover:text-studio-neon">
+                                {next.title}
+                            </span>
+                        </button>
+                    )}
+                </article>
+            </div>
+        </div>
     );
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ArrowRight } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import InteractiveDots from "@/components/ui/interactive-dots";
 
@@ -45,7 +44,7 @@ export default function MaintenanceBanner() {
             <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-studio-neon/70 shadow-[0_0_24px_2px_rgba(57,255,20,0.55)]" />
             <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-studio-neon/70 shadow-[0_0_24px_2px_rgba(57,255,20,0.55)]" />
 
-            <div className="relative mx-auto max-w-6xl px-6 py-20 md:py-28">
+            <div className="relative mx-auto max-w-6xl px-6 py-24 md:py-30">
                 <div className="mx-auto max-w-xl text-center md:mx-0 md:text-left">
                     <h2
                         id="maintenance-title"
@@ -64,7 +63,6 @@ export default function MaintenanceBanner() {
                         className="group mt-8 flex w-full items-center justify-center gap-2 rounded-full md:inline-flex md:w-auto bg-studio-neon px-6 py-3 text-sm font-semibold text-black shadow-[0_0_30px_rgba(57,255,20,0.35)] transition-[background-color,box-shadow] hover:bg-white hover:shadow-[0_0_40px_rgba(255,255,255,0.3)]"
                     >
                         En parler pendant l&apos;appel
-                        <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
                     </a>
                 </div>
             </div>

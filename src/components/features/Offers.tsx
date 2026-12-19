@@ -199,7 +199,7 @@ export default function Offers() {
     }, []);
 
     return (
-        <section ref={sectionRef} id="offres" className="relative w-full max-w-6xl mx-auto px-6 py-24 md:py-32">
+        <section ref={sectionRef} id="offres" className="relative w-full max-w-6xl mx-auto px-6 py-24 md:py-30">
             {/* Halo vert derrière les cartes */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-0 overflow-hidden">
                 <div

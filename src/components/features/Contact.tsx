@@ -4,8 +4,6 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
     AlertCircle,
-    ArrowLeft,
-    ArrowRight,
     Briefcase,
     CalendarCheck,
     CalendarDays,
@@ -302,7 +300,7 @@ export default function Contact() {
             onClick={() => goTo(step - 1, -1)}
             className="flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-white/60 transition-colors hover:text-white cursor-pointer"
         >
-            <ArrowLeft size={16} aria-hidden="true" /> Retour
+            Retour
         </button>
     );
 
@@ -313,14 +311,14 @@ export default function Contact() {
             onClick={() => goTo(step + 1, 1)}
             className="flex items-center gap-2 rounded-full bg-studio-neon px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-white disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-white/30 cursor-pointer"
         >
-            {label} <ArrowRight size={16} aria-hidden="true" />
+            {label}
         </button>
     );
 
     const firstName = contact.name.trim().split(/\s+/)[0];
 
     return (
-        <section ref={sectionRef} className="relative w-full max-w-6xl mx-auto px-6 py-24 md:py-32">
+        <section ref={sectionRef} className="relative w-full max-w-6xl mx-auto px-6 py-24 md:py-30">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_60%,rgba(57,255,20,0.07),transparent_70%)]" />
 
             <div className="relative mb-12 text-center">

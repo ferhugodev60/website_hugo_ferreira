@@ -1,8 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef } from "react";
 import { Check, Phone, Search } from "lucide-react";
 import SectionHeader from "@/components/ui/section-header";
+import { gsap } from "@/lib/gsap";
 
 /* Illustrations décoratives : une petite scène par étape, sans texte à lire. */
 
@@ -81,40 +82,69 @@ const steps = [
     { name: "Mise en ligne et suivi", text: "Votre site est publié, et le premier mois de maintenance est offert.", Scene: LiveScene },
 ];
 
+// Décalage vertical entre les cartes empilées : on devine le bord des étapes précédentes
+const STACK_OFFSET = 20;
+
 export default function Process() {
-    const prefersReducedMotion = useReducedMotion();
+    const listRef = useRef<HTMLOListElement>(null);
+
+    // Chaque carte reste collée en haut de l'écran (position sticky) et la suivante vient se poser
+    // par-dessus. GSAP fait légèrement reculer les cartes déjà empilées, au rythme du scroll.
+    useEffect(() => {
+        const list = listRef.current;
+        if (!list || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const ctx = gsap.context(() => {
+            const cards = gsap.utils.toArray<HTMLElement>("[data-step-card]", list);
+            // Quand l'étape suivante arrive, la carte du dessous recule légèrement (sans assombrissement)
+            cards.slice(0, -1).forEach((card, i) => {
+                gsap.to(card, {
+                    scale: 0.95,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: cards[i + 1],
+                        start: "top 90%",
+                        end: "top 20%",
+                        scrub: true,
+                    },
+                });
+            });
+        }, list);
+        return () => ctx.revert();
+    }, []);
 
     return (
-        <section id="deroule" className="w-full max-w-6xl mx-auto px-6 py-20">
-            <SectionHeader title="Comment on travaille ensemble" />
-            <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10">
+        <section id="deroule" className="w-full max-w-5xl mx-auto px-6 py-24 md:py-30">
+            <SectionHeader
+                title="Comment on travaille"
+                highlight="ensemble"
+                subtitle="Quatre étapes simples, du premier appel à la mise en ligne de votre site."
+            />
+            <ol ref={listRef} className="flex flex-col gap-8 md:gap-12">
                 {steps.map(({ name, text, Scene }, i) => (
-                    <motion.li
+                    <li
                         key={name}
-                        initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, margin: "-40px" }}
-                        transition={{ delay: i * 0.1, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                        className="group relative flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-2 transition-colors duration-300 md:hover:border-studio-neon/40"
+                        className="sticky"
+                        style={{ top: `calc(15vh + ${i * STACK_OFFSET}px)` }}
                     >
                         <div
-                            aria-hidden="true"
-                            className="flex h-48 items-center justify-center overflow-hidden rounded-xl bg-[radial-gradient(circle_at_50%_120%,rgba(57,255,20,0.18),transparent_70%)] bg-white/[0.03] px-4"
+                            data-step-card
+                            className="grid origin-top grid-cols-1 overflow-hidden rounded-3xl border border-white/10 bg-[#111311] p-2 shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.9)] md:grid-cols-2"
                         >
-                            <Scene />
+                            <div
+                                aria-hidden="true"
+                                className="flex h-44 items-center justify-center overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_120%,rgba(57,255,20,0.18),transparent_70%)] bg-white/[0.03] px-4 md:h-72"
+                            >
+                                <Scene />
+                            </div>
+                            <div className="flex flex-col justify-center p-6 md:p-10">
+                                <span aria-hidden="true" className="text-6xl md:text-8xl font-bold leading-none tracking-tighter text-studio-neon">
+                                    {i + 1}
+                                </span>
+                                <h3 className="mt-4 text-2xl md:text-3xl font-bold tracking-tight text-white"><span className="sr-only">Étape {i + 1} : </span>{name}</h3>
+                                <p className="mt-3 text-sm md:text-base text-white/60 leading-relaxed">{text}</p>
+                            </div>
                         </div>
-                        <div className="p-4 pb-8">
-                            <h3 className="text-lg font-bold leading-7 tracking-tight text-white lg:max-xl:min-h-14">{name}</h3>
-                            <p className="mt-2 text-sm text-white/60 leading-relaxed">{text}</p>
-                        </div>
-                        {/* Numéro à cheval sur le bord bas de la carte */}
-                        <span
-                            aria-hidden="true"
-                            className="absolute bottom-0 left-1/2 flex h-10 w-10 -translate-x-1/2 translate-y-1/2 items-center justify-center rounded-full bg-studio-neon text-base font-bold text-black ring-4 ring-studio-black"
-                        >
-                            {i + 1}
-                        </span>
-                    </motion.li>
+                    </li>
                 ))}
             </ol>
         </section>

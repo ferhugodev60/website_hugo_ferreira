@@ -18,7 +18,7 @@ export default function Home() {
             {/* Section d'accueil avec le bouton CTA */}
             <Hero />
 
-            <section id="projects" className="relative z-10 pb-10">
+            <section id="projects" className="relative z-10">
                 <Projects />
             </section>
 
