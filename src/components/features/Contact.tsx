@@ -298,7 +298,7 @@ export default function Contact() {
         <button
             type="button"
             onClick={() => goTo(step - 1, -1)}
-            className="flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-white/60 transition-colors hover:text-white cursor-pointer"
+            className="flex w-full items-center justify-center gap-2 rounded-full px-4 py-3.5 text-sm font-semibold text-white/60 transition-colors hover:text-white cursor-pointer md:-ml-4 md:w-auto md:justify-start md:py-3"
         >
             Retour
         </button>
@@ -309,7 +309,7 @@ export default function Contact() {
             type="button"
             disabled={disabled}
             onClick={() => goTo(step + 1, 1)}
-            className="flex items-center gap-2 rounded-full bg-studio-neon px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-white disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-white/30 cursor-pointer"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-studio-neon px-6 py-3.5 text-sm font-semibold text-black transition-colors hover:bg-white md:w-auto md:py-3 disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-white/30 cursor-pointer"
         >
             {label}
         </button>
@@ -334,11 +334,11 @@ export default function Contact() {
             <div
                 ref={cardRef}
                 data-intro
-                className="relative mx-auto max-w-3xl scroll-mt-6 rounded-3xl border border-white/10 bg-[#0d0d0d]/90 shadow-2xl shadow-black/60 backdrop-blur-xl"
+                className="relative mx-auto max-w-3xl scroll-mt-6 md:rounded-3xl md:border md:border-white/10 md:bg-[#0d0d0d]/90 md:shadow-2xl md:shadow-black/60 md:backdrop-blur-xl"
             >
-                {/* Progression */}
+                {/* Progression (sur mobile, pas de cadre autour du formulaire : les choix sont déjà des cartes) */}
                 {step < SUCCESS && (
-                    <div className="px-6 pt-6 md:px-10 md:pt-8">
+                    <div className="md:px-10 md:pt-8">
                         <div className="flex items-center justify-between text-xs text-white/50">
                             <span>
                                 Étape <span className="font-semibold text-white">{step + 1}</span> sur {STEPS.length}
@@ -356,7 +356,7 @@ export default function Contact() {
                 )}
 
                 <div ref={bodyRef} className="overflow-hidden">
-                    <div ref={panelRef} className="p-6 md:p-10">
+                    <div ref={panelRef} className="pt-8 md:p-10">
                         {step === 0 && (
                             <div role="group" aria-labelledby="quote-step-project">
                                 <StepHeading id="quote-step-project" hint="Choisissez ce qui ressemble le plus à votre besoin.">
@@ -388,7 +388,7 @@ export default function Contact() {
                                         />
                                     ))}
                                 </div>
-                                <div className="mt-8 flex items-center justify-between">{backButton}</div>
+                                <div className="mt-8 flex flex-col md:flex-row">{backButton}</div>
                             </div>
                         )}
 
@@ -407,7 +407,7 @@ export default function Contact() {
                                         />
                                     ))}
                                 </div>
-                                <div className="mt-8 flex items-center justify-between">
+                                <div className="mt-8 flex flex-col-reverse gap-2 md:flex-row md:items-center md:justify-between">
                                     {backButton}
                                     {nextButton(answers.features.length ? "Continuer" : "Passer")}
                                 </div>
@@ -449,7 +449,7 @@ export default function Contact() {
                                         ))}
                                     </div>
                                 </div>
-                                <div className="mt-8 flex items-center justify-between">
+                                <div className="mt-8 flex flex-col-reverse gap-2 md:flex-row md:items-center md:justify-between">
                                     {backButton}
                                     {nextButton("Continuer", !answers.budget || !answers.timeline)}
                                 </div>
@@ -549,12 +549,12 @@ export default function Contact() {
                                     </p>
                                 )}
 
-                                <div className="mt-8 flex items-center justify-between">
+                                <div className="mt-8 flex flex-col-reverse gap-2 md:flex-row md:items-center md:justify-between">
                                     {backButton}
                                     <button
                                         type="submit"
                                         disabled={status === "sending"}
-                                        className="flex items-center gap-2 rounded-full bg-studio-neon px-6 py-3 text-sm font-semibold text-black shadow-[0_0_30px_-8px_rgba(57,255,20,0.7)] transition-colors hover:bg-white disabled:cursor-wait disabled:opacity-60 cursor-pointer"
+                                        className="flex w-full items-center justify-center gap-2 rounded-full bg-studio-neon px-6 py-3.5 text-sm font-semibold text-black md:w-auto md:py-3 md:shadow-[0_0_30px_-8px_rgba(57,255,20,0.7)] transition-colors hover:bg-white disabled:cursor-wait disabled:opacity-60 cursor-pointer"
                                     >
                                         {status === "sending" ? (
                                             <>
