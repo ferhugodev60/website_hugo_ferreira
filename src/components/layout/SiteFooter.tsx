@@ -4,6 +4,7 @@ import type { MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { scrollToSection } from "@/lib/gsap";
+import HfLogo from "@/components/ui/hf-logo";
 
 type FooterLink = { label: string; href: string; section?: string; external?: boolean };
 
@@ -54,8 +55,9 @@ export default function SiteFooter() {
     return (
         <footer className="relative overflow-hidden border-t border-white/5 bg-[#0d0d0d]">
             <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-14 px-6 pt-20 md:grid-cols-[1fr_auto] md:gap-10 md:pt-24">
-                {/* Copyright : sous les liens et centré sur mobile, à gauche sur desktop */}
+                {/* Logo + copyright : sous les liens et centrés sur mobile, à gauche sur desktop */}
                 <div className="order-last text-center md:order-first md:text-left">
+                    <HfLogo className="mx-auto mb-6 h-10 w-10 md:mx-0" />
                     <p className="text-sm text-white/50">© {new Date().getFullYear()} Hugo Ferreira. Tous droits réservés.</p>
                     <p className="mx-auto mt-2 max-w-xs text-sm text-white/35 leading-relaxed md:mx-0">
                         Développeur web à Compiègne (Oise). Sites sur-mesure pour commerçants et artisans, partout en France.

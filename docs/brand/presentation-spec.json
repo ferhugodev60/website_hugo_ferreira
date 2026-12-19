@@ -1,0 +1,51 @@
+{
+  "brand": "Hugo Ferreira",
+  "tagline": "Sites web pour commerces et artisans",
+  "brief": "Développeur web freelance à Compiègne : sites et référencement Google pour les commerces et TPE locales. Le logo doit faire pro et sur-mesure, rester lisible à 16 px et vivre sur un site sombre.",
+  "adjectives": [
+    "précis",
+    "dynamique",
+    "sur-mesure",
+    "fiable"
+  ],
+  "criteria": "Lisible à 16 px, fonctionne en une couleur, à l'aise sur fond sombre, propre à Hugo Ferreira.",
+  "mockups": [
+    "website",
+    "business-card",
+    "favicon-tab",
+    "signage",
+    "social",
+    "app-icon"
+  ],
+  "nav": [
+    "Offres",
+    "Projets",
+    "Contact"
+  ],
+  "brand_color": "#39FF14",
+  "greyscale": false,
+  "designer": "Hugo Ferreira",
+  "round": 4,
+  "concepts": [
+    {
+      "name": "Pli",
+      "symbol": "hf-symbole.svg",
+      "lockup": "hf-logo-horizontal.svg",
+      "symbol_on_tile": "hf-symbole-neon.svg",
+      "lockup_on_dark": "hf-logo-horizontal-neon.svg",
+      "idea": "Un H droit et massif ; les bras du F se plient vers le haut à 15°, en vert néon.",
+      "rationale": [
+        "Base stable pour inspirer confiance aux commerçants et artisans",
+        "Les bras qui montent portent l'idée de progression (référencement)",
+        "Testé tourné et en miroir : aucune lecture parasite"
+      ]
+    }
+  ],
+  "recommendation": "Pli : version néon sur le site sombre, version noire partout ailleurs.",
+  "next_steps": [
+    "Intégrer le logo et la favicon au site",
+    "Vectoriser le texte pour l'impression",
+    "Recherche d'antériorité à l'INPI"
+  ],
+  "tile_color": "#0A0A0A"
+}
