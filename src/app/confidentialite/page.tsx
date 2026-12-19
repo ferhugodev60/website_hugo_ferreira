@@ -22,9 +22,10 @@ export default function Confidentialite() {
             <section>
                 <h2>Données collectées et utilisation</h2>
                 <p>
-                    Le formulaire de contact recueille votre nom, votre email, votre message et, si vous le donnez,
-                    votre téléphone. Ces données servent uniquement à répondre à votre demande, dans le cadre de
-                    démarches précontractuelles effectuées à votre demande.
+                    Le formulaire de demande de devis recueille vos réponses sur votre projet (type de site,
+                    activité, besoins, budget et délai), votre nom, votre email et, si vous les donnez, votre
+                    téléphone, le nom de votre activité et un message. Ces données servent uniquement à répondre à
+                    votre demande, dans le cadre de démarches précontractuelles effectuées à votre demande.
                 </p>
             </section>
             <section>
