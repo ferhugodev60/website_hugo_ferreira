@@ -4,6 +4,7 @@ import type { MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { scrollToSection } from "@/lib/gsap";
+import BouncyName from "@/components/ui/bouncy-name";
 import HfLogo from "@/components/ui/hf-logo";
 
 type FooterLink = { label: string; href: string; section?: string; external?: boolean };
@@ -97,15 +98,16 @@ export default function SiteFooter() {
                 </nav>
             </div>
 
-            {/* Grand nom blanc qui s'efface et se floute vers le bas, coupé par le bord de la page */}
+            {/* Grand nom blanc qui s'efface et se floute vers le bas, coupé par le bord de la page.
+                Marge haute de 0.3em (compensée) : sans elle, le masque couperait les lettres qui remontent au survol */}
             <div aria-hidden="true" className="pointer-events-none relative mt-16 select-none md:mt-24">
-                <p className="-mb-[0.2em] whitespace-nowrap text-center text-[13.5vw] font-black leading-none tracking-tight text-white [mask-image:linear-gradient(to_bottom,#000_30%,transparent_92%)]">
-                    Hugo Ferreira
+                <p className="-mb-[0.2em] -mt-[0.3em] pt-[0.3em] whitespace-nowrap text-center text-[13.5vw] font-black leading-none tracking-tight text-white [mask-image:linear-gradient(to_bottom,#000_0.6em,transparent_1.22em)]">
+                    <BouncyName text="Hugo Ferreira" />
                 </p>
                 {/* Flou progressif : trois couches de plus en plus floues vers le bas */}
-                <div className="absolute inset-x-0 bottom-0 h-[70%] backdrop-blur-[2px] [mask-image:linear-gradient(to_bottom,transparent,#000_40%)]" />
-                <div className="absolute inset-x-0 bottom-0 h-[55%] backdrop-blur-[6px] [mask-image:linear-gradient(to_bottom,transparent,#000_50%)]" />
-                <div className="absolute inset-x-0 bottom-0 h-[40%] backdrop-blur-[14px] [mask-image:linear-gradient(to_bottom,transparent,#000_60%)]" />
+                <div className="absolute inset-x-0 bottom-0 h-[54%] backdrop-blur-[2px] [mask-image:linear-gradient(to_bottom,transparent,#000_40%)]" />
+                <div className="absolute inset-x-0 bottom-0 h-[42%] backdrop-blur-[6px] [mask-image:linear-gradient(to_bottom,transparent,#000_50%)]" />
+                <div className="absolute inset-x-0 bottom-0 h-[31%] backdrop-blur-[14px] [mask-image:linear-gradient(to_bottom,transparent,#000_60%)]" />
             </div>
         </footer>
     );
