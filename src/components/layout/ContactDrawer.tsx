@@ -24,7 +24,7 @@ const GithubIcon = (
 
 const LINKS: ContactLink[] = [
     { label: "Téléphone", detail: "07 68 97 60 12", href: "tel:+33768976012", icon: <Phone className="h-[18px] w-[18px]" aria-hidden="true" /> },
-    { label: "Instagram", detail: "@hugo_frr60", href: "https://instagram.com/hugo_frr60", icon: InstagramIcon },
+    { label: "Instagram", detail: "@hugoferreira_design", href: "https://www.instagram.com/hugoferreira_design/", icon: InstagramIcon },
     { label: "GitHub", detail: "ferhugodev60", href: "https://github.com/ferhugodev60", icon: GithubIcon },
 ];
 

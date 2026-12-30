@@ -22,7 +22,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     {
         title: "Réseaux",
         links: [
-            { label: "Instagram", href: "https://instagram.com/hugo_frr60", external: true },
+            { label: "Instagram", href: "https://www.instagram.com/hugoferreira_design/", external: true },
             { label: "GitHub", href: "https://github.com/ferhugodev60", external: true },
         ],
     },

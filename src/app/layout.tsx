@@ -63,7 +63,7 @@ const jsonLd = {
             name: site.name,
             jobTitle: "Développeur web",
             url: site.url,
-            sameAs: ["https://github.com/ferhugodev60", "https://instagram.com/hugo_frr60"],
+            sameAs: ["https://github.com/ferhugodev60", "https://www.instagram.com/hugoferreira_design/"],
         },
         {
             "@type": "WebSite",
