@@ -40,9 +40,6 @@ export default function Hero() {
                     [grid-template-areas:'intro'_'video'_'cta'] lg:grid-cols-[5fr_6fr] lg:[grid-template-areas:'intro_video'_'cta_video']"
             >
                 <motion.div {...reveal(0)} className="[grid-area:intro] flex flex-col items-center md:items-start lg:self-end">
-                    <p className="mb-1.5 md:mb-3 text-xs md:text-sm font-semibold uppercase tracking-[0.2em] text-studio-neon">
-                        Développeur web à Compiègne
-                    </p>
                     <h1 className="w-full flex flex-col items-center md:items-start">
                         <span className="sr-only">Hugo Ferreira, développeur web à Compiègne</span>
                         <span aria-hidden="true" className="flex flex-col items-center md:items-start w-full">
