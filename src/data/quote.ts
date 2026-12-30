@@ -11,10 +11,10 @@ export interface QuoteOption {
 
 export const projectOptions = [
     { id: "creation", label: "Créer mon premier site", hint: "Je n'ai pas encore de site internet" },
-    { id: "refonte", label: "Refaire mon site", hint: "Une refonte complète de mon site actuel" },
+    { id: "refonte", label: "Refaire mon site", hint: "Donner un coup de neuf à mon site" },
     { id: "ecommerce", label: "Une boutique en ligne", hint: "Vendre mes produits sur internet" },
-    { id: "reservation", label: "La réservation en ligne", hint: "Recevoir des rendez-vous ou des réservations" },
-    { id: "autre", label: "Autre chose", hint: "Un outil, une application, une idée à creuser" },
+    { id: "reservation", label: "La réservation en ligne", hint: "Rendez-vous, tables, prestations" },
+    { id: "autre", label: "Autre chose", hint: "Un outil, une idée à creuser" },
 ] as const satisfies readonly QuoteOption[];
 
 export const activityOptions = [

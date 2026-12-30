@@ -63,8 +63,17 @@ const icons: Record<string, LucideIcon> = {
     langues: Languages,
 };
 
-const STEPS = ["Projet", "Activité", "Besoins", "Budget", "Coordonnées"];
+// Progression affichée à chaque étape. On part de 10 % (jamais une barre vide) et
+// les 100 % ne sont atteints qu'une fois la demande réellement envoyée.
+const STEPS = [
+    { progress: 10, note: "C'est parti" },
+    { progress: 30, note: "Bon début" },
+    { progress: 50, note: "Déjà la moitié" },
+    { progress: 70, note: "On y est presque" },
+    { progress: 90, note: "Dernière étape" },
+];
 const SUCCESS = STEPS.length;
+const progressOf = (step: number) => STEPS[step]?.progress ?? 100;
 
 interface Answers {
     project: string;
@@ -80,7 +89,10 @@ const emptyContact = { name: "", email: "", phone: "", company: "", message: "",
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const inputClass =
-    "w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-studio-neon/60 focus:bg-white/[0.05]";
+    "w-full rounded-2xl border border-white/[0.08] bg-white/[0.04] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-studio-neon/40 focus:bg-white/[0.06]";
+
+// Deux colonnes ; un dernier choix resté seul prend toute la largeur au lieu de laisser un trou
+const choiceGridClass = "grid grid-cols-1 sm:grid-cols-2 gap-3 sm:[&>:last-child:nth-child(odd)]:col-span-2";
 
 /* -------------------------------------------------------------------------- */
 /* Cartes de choix                                                            */
@@ -91,9 +103,11 @@ interface ChoiceProps {
     selected: boolean;
     onSelect: (id: string, element: HTMLElement) => void;
     compact?: boolean;
+    /** Plusieurs réponses possibles : une pastille vide indique que l'on peut cocher. */
+    multiple?: boolean;
 }
 
-function Choice({ option, selected, onSelect, compact }: ChoiceProps) {
+function Choice({ option, selected, onSelect, compact, multiple }: ChoiceProps) {
     const Icon = icons[option.id] ?? CircleHelp;
     return (
         <button
@@ -101,28 +115,28 @@ function Choice({ option, selected, onSelect, compact }: ChoiceProps) {
             data-stagger
             aria-pressed={selected}
             onClick={(event) => onSelect(option.id, event.currentTarget)}
-            className={`group relative flex w-full items-center gap-3 rounded-2xl border text-left transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-neon
-                ${compact ? "px-4 py-3" : "p-4"}
+            className={`group relative flex w-full items-center gap-4 rounded-2xl text-left ring-1 ring-inset transition-[background-color,box-shadow] duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-neon
+                ${compact ? "px-5 py-3.5" : "px-5 py-[1.125rem]"}
                 ${selected
-                    ? "border-studio-neon/60 bg-studio-neon/[0.07]"
-                    : "border-white/10 bg-white/[0.03] hover:border-white/25 hover:bg-white/[0.05]"}`}
+                    ? "bg-studio-neon/[0.08] ring-studio-neon/30"
+                    : "bg-white/[0.04] ring-transparent hover:bg-white/[0.07]"}`}
         >
             {!compact && (
-                <span
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors duration-300
-                        ${selected ? "bg-studio-neon text-black" : "bg-white/[0.06] text-white/70 group-hover:text-white"}`}
-                >
-                    <Icon size={18} aria-hidden="true" />
-                </span>
+                <Icon
+                    size={20}
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                    className={`shrink-0 transition-colors duration-300 ${selected ? "text-studio-neon" : "text-white/45 group-hover:text-white/80"}`}
+                />
             )}
             <span className="min-w-0 flex-1">
-                <span className="block text-sm font-semibold text-white">{option.label}</span>
-                {option.hint && <span className="mt-0.5 block text-xs text-white/50">{option.hint}</span>}
+                <span className="block text-sm font-medium text-white">{option.label}</span>
+                {option.hint && <span className="mt-1 block text-balance text-xs text-white/55">{option.hint}</span>}
             </span>
             <span
                 aria-hidden="true"
-                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors duration-300
-                    ${selected ? "border-studio-neon bg-studio-neon text-black" : "border-white/20"}`}
+                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full transition-colors duration-300
+                    ${selected ? "bg-studio-neon/15 text-studio-neon" : multiple ? "bg-white/[0.07]" : ""}`}
             >
                 <Check data-tick size={12} strokeWidth={3} className={selected ? "opacity-100" : "opacity-0"} />
             </span>
@@ -133,10 +147,10 @@ function Choice({ option, selected, onSelect, compact }: ChoiceProps) {
 function StepHeading({ id, children, hint }: { id: string; children: ReactNode; hint?: string }) {
     return (
         <div className="mb-6" data-stagger>
-            <h3 id={id} tabIndex={-1} data-step-heading className="text-xl md:text-2xl font-bold tracking-tight text-white outline-none">
+            <h3 id={id} tabIndex={-1} data-step-heading className="text-balance text-xl md:text-2xl font-semibold tracking-tight text-white outline-none">
                 {children}
             </h3>
-            {hint && <p className="mt-1.5 text-sm text-white/50">{hint}</p>}
+            {hint && <p className="mt-2 text-sm text-white/55">{hint}</p>}
         </div>
     );
 }
@@ -156,6 +170,8 @@ export default function Contact() {
     const bodyRef = useRef<HTMLDivElement>(null);
     const panelRef = useRef<HTMLDivElement>(null);
     const barRef = useRef<HTMLSpanElement>(null);
+    const percentRef = useRef<HTMLSpanElement>(null);
+    const shownProgress = useRef({ value: progressOf(0) });
     const direction = useRef(1);
     const previousHeight = useRef(0);
     const isAnimating = useRef(false);
@@ -199,14 +215,21 @@ export default function Contact() {
             else card.scrollIntoView({ block: "start" });
         }
 
-        const progress = (step + 1) / STEPS.length;
+        // La barre et le pourcentage avancent ensemble
+        const progress = progressOf(step);
+        const showProgress = () => {
+            const { value } = shownProgress.current;
+            if (barRef.current) barRef.current.style.transform = `translateX(${value - 100}%)`;
+            if (percentRef.current) percentRef.current.textContent = String(Math.round(value));
+        };
         if (prefersReducedMotion()) {
-            if (barRef.current) gsap.set(barRef.current, { scaleX: progress });
+            shownProgress.current.value = progress;
+            showProgress();
             isAnimating.current = false;
             return;
         }
 
-        if (barRef.current) gsap.to(barRef.current, { scaleX: progress, duration: 0.6, ease: "power3.out" });
+        gsap.to(shownProgress.current, { value: progress, duration: 1, ease: "power3.out", overwrite: true, onUpdate: showProgress });
         gsap.fromTo(body, { height: previousHeight.current }, { height: "auto", duration: 0.5, ease: "power3.inOut", clearProps: "height" });
         gsap.fromTo(panel, { x: 48 * direction.current, opacity: 0 }, {
             x: 0,
@@ -334,35 +357,49 @@ export default function Contact() {
             <div
                 ref={cardRef}
                 data-intro
-                className="relative mx-auto max-w-3xl scroll-mt-6 md:rounded-3xl md:border md:border-white/10 md:bg-[#0d0d0d]/90 md:shadow-2xl md:shadow-black/60 md:backdrop-blur-xl"
+                className="relative mx-auto max-w-3xl scroll-mt-6 md:rounded-[2rem] md:border md:border-white/[0.06] md:bg-[#101110]/90 md:shadow-2xl md:shadow-black/40 md:backdrop-blur-xl"
             >
                 {/* Progression (sur mobile, pas de cadre autour du formulaire : les choix sont déjà des cartes) */}
-                {step < SUCCESS && (
-                    <div className="md:px-10 md:pt-8">
-                        <div className="flex items-center justify-between text-xs text-white/50">
-                            <span>
-                                Étape <span className="font-semibold text-white">{step + 1}</span> sur {STEPS.length}
+                <div className="md:px-10 md:pt-9">
+                    <div className="flex items-baseline justify-between gap-4">
+                        <p className="flex items-baseline gap-2.5">
+                            <span className="text-2xl font-semibold tracking-tight text-white tabular-nums">
+                                {/* Valeur initiale : ensuite mise à jour par l'animation */}
+                                <span ref={percentRef}>{progressOf(0)}</span>
+                                <span className="ml-1 text-base font-medium text-white/50">%</span>
                             </span>
-                            <span className="font-medium text-studio-neon">{STEPS[step]}</span>
-                        </div>
-                        <div className="mt-3 h-1 overflow-hidden rounded-full bg-white/[0.07]">
-                            <span
-                                ref={barRef}
-                                className="block h-full origin-left rounded-full bg-studio-neon shadow-[0_0_12px_rgba(57,255,20,0.7)]"
-                                style={{ transform: `scaleX(${1 / STEPS.length})` }}
-                            />
-                        </div>
+                            <span className="text-sm text-white/55">{STEPS[step]?.note ?? "C'est terminé"}</span>
+                        </p>
+                        {step < SUCCESS && (
+                            <span className="shrink-0 text-xs text-white/50 tabular-nums">
+                                {step + 1} sur {STEPS.length}
+                            </span>
+                        )}
                     </div>
-                )}
+                    <div
+                        role="progressbar"
+                        aria-label="Progression de votre demande"
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-valuenow={progressOf(step)}
+                        className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/[0.06]"
+                    >
+                        <span
+                            ref={barRef}
+                            className="block h-full rounded-full bg-gradient-to-r from-emerald-500/50 via-emerald-400 to-studio-neon"
+                            style={{ transform: `translateX(${progressOf(0) - 100}%)` }}
+                        />
+                    </div>
+                </div>
 
                 <div ref={bodyRef} className="overflow-hidden">
                     <div ref={panelRef} className="pt-8 md:p-10">
                         {step === 0 && (
                             <div role="group" aria-labelledby="quote-step-project">
                                 <StepHeading id="quote-step-project" hint="Choisissez ce qui ressemble le plus à votre besoin.">
-                                    Qu&apos;est-ce que vous souhaitez ?
+                                    Qu&apos;est-ce qui vous amène ?
                                 </StepHeading>
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div className={choiceGridClass}>
                                     {projectOptions.map((option) => (
                                         <Choice
                                             key={option.id}
@@ -378,7 +415,7 @@ export default function Contact() {
                         {step === 1 && (
                             <div role="group" aria-labelledby="quote-step-activity">
                                 <StepHeading id="quote-step-activity">Quelle est votre activité ?</StepHeading>
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div className={choiceGridClass}>
                                     {activityOptions.map((option) => (
                                         <Choice
                                             key={option.id}
@@ -397,10 +434,11 @@ export default function Contact() {
                                 <StepHeading id="quote-step-features" hint="Plusieurs choix possibles. Rien ne vous parle ? Passez simplement à la suite.">
                                     De quoi votre site a-t-il besoin ?
                                 </StepHeading>
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div className={choiceGridClass}>
                                     {featureOptions.map((option) => (
                                         <Choice
                                             key={option.id}
+                                            multiple
                                             option={option}
                                             selected={answers.features.includes(option.id)}
                                             onSelect={toggleFeature}
@@ -418,10 +456,10 @@ export default function Contact() {
                             <div>
                                 <StepHeading id="quote-step-budget">Votre budget et vos délais</StepHeading>
                                 <div role="group" aria-labelledby="quote-budget-label">
-                                    <p id="quote-budget-label" data-stagger className="mb-3 text-sm font-semibold text-white/80">
+                                    <p id="quote-budget-label" data-stagger className="mb-3 text-sm font-medium text-white/80">
                                         Quel budget envisagez-vous ?
                                     </p>
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <div className={choiceGridClass}>
                                         {budgetOptions.map((option) => (
                                             <Choice
                                                 key={option.id}
@@ -434,10 +472,10 @@ export default function Contact() {
                                     </div>
                                 </div>
                                 <div role="group" aria-labelledby="quote-timeline-label" className="mt-7">
-                                    <p id="quote-timeline-label" data-stagger className="mb-3 text-sm font-semibold text-white/80">
+                                    <p id="quote-timeline-label" data-stagger className="mb-3 text-sm font-medium text-white/80">
                                         Pour quand ?
                                     </p>
-                                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                         {timelineOptions.map((option) => (
                                             <Choice
                                                 key={option.id}
